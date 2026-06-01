@@ -1,8 +1,13 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 from contextlib import asynccontextmanager
 from app.database.db import init_db
 from app.routes import auth, chat, gold, users
+import os
+
+STATIC_DIR = os.path.join(os.path.dirname(__file__), "static_frontend")
 
 
 @asynccontextmanager
@@ -13,7 +18,6 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="Simple Money AI",
-    description="AI-powered Digital Gold Investment Assistant — Two API Architecture",
     version="2.0.0",
     lifespan=lifespan,
 )
@@ -26,18 +30,21 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# API routes
 app.include_router(auth.router)
 app.include_router(chat.router)
 app.include_router(gold.router)
 app.include_router(users.router)
 
 
-@app.get("/")
-def root():
-    return {
-        "app": "Simple Money AI v2.0",
-        "architecture": "Two-API: AI Assistant + Gold Purchase Service",
-        "api_1": "POST /api/chat — AI Financial Assistant",
-        "api_2": "POST /api/purchase-gold — Digital Gold Purchase",
-        "docs": "/docs",
-    }
+# Serve React frontend (production build)
+if os.path.exists(STATIC_DIR):
+    app.mount("/assets", StaticFiles(directory=os.path.join(STATIC_DIR, "assets")), name="assets")
+
+    @app.get("/{full_path:path}")
+    def serve_frontend(full_path: str):
+        return FileResponse(os.path.join(STATIC_DIR, "index.html"))
+else:
+    @app.get("/")
+    def root():
+        return {"app": "Simple Money AI v2.0", "docs": "/docs"}
