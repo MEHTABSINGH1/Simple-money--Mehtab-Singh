@@ -1,0 +1,3 @@
+Transaction ID,User ID,Name,Mobile,Amount (₹),Gold Qty (g),Gold Price (₹/g),Payment Method,UPI Ref (UTR),Merchant UPI,Status,Date & Time
+TXN-2026-84EF87DA,1,Manpreet Singh,9876543210,1000.0,0.105263,9500.0,UPI,426110372781,msrandhawa760@okhdfcbank,SUCCESS,2026-06-01 10:58:25
+TXN-2026-662D843A,3,Mehtab,1234567890,100.0,0.010526,9500.0,UPI,GS1U1GU2SGSU21,msrandhawa760@okhdfcbank,SUCCESS,2026-06-01 11:36:08

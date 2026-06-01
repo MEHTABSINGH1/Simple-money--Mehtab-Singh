@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Simplify Money / Kuber.AI inspired design system */
+:root {
+  --bg-primary: #0b0f1a;
+  --bg-card: #111827;
+  --bg-card2: #161d2e;
+  --gold: #c9a84c;
+  --gold-light: #e6c97a;
+  --gold-dark: #9a7a32;
+  --green: #00c896;
+  --red: #ff4d6d;
+  --text-primary: #f0ece3;
+  --text-secondary: #8a96a8;
+  --border: rgba(201,168,76,0.15);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: #0b0f1a; }
+::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.3); border-radius: 2px; }
+
+/* Cards */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+.card-2 {
+  background: var(--bg-card2);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px;
+}
+
+/* Gold gradient text */
+.text-gold {
+  background: linear-gradient(135deg, #e6c97a, #c9a84c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.text-gold-solid { color: var(--gold-light); }
+
+/* Gold button */
+.btn-gold {
+  background: linear-gradient(135deg, #c9a84c, #9a7a32);
+  color: #0b0f1a;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+}
+.btn-gold:hover { opacity: 0.9; transform: translateY(-1px); }
+
+/* Green button */
+.btn-green {
+  background: linear-gradient(135deg, #00c896, #00a37a);
+  color: #0b0f1a;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* Ghost button */
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--gold-light);
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s;
+}
+.btn-ghost:hover { background: rgba(201,168,76,0.08); }
+
+/* Money health ring */
+.health-ring { filter: drop-shadow(0 0 8px rgba(0,200,150,0.4)); }
+
+/* Chat bubbles */
+.bubble-ai {
+  background: var(--bg-card2);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 18px 18px 18px 4px;
+  color: #e0dbd0;
+}
+.bubble-user {
+  background: linear-gradient(135deg, #c9a84c, #9a7a32);
+  border-radius: 18px 18px 4px 18px;
+  color: #0b0f1a;
+  font-weight: 500;
+}
+
+/* Typing dots */
+@keyframes blink { 0%,60%,100%{transform:translateY(0);opacity:.4} 30%{transform:translateY(-5px);opacity:1} }
+.dot-1 { animation: blink 1.4s ease-in-out infinite; }
+.dot-2 { animation: blink 1.4s ease-in-out 0.2s infinite; }
+.dot-3 { animation: blink 1.4s ease-in-out 0.4s infinite; }
+
+/* Message enter animation */
+@keyframes msgIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+.msg-in { animation: msgIn 0.28s ease-out forwards; }
+
+/* Kuber avatar glow */
+.kuber-glow { box-shadow: 0 0 20px rgba(201,168,76,0.4); }
+
+/* Score ring */
+@keyframes scoreRing { from { stroke-dashoffset: 283; } }
+
+/* Divider */
+.divider { height: 1px; background: var(--border); }
+
+/* Nav active */
+.nav-active { color: var(--gold-light) !important; }
+.nav-active .nav-dot { background: var(--gold-light); }
+
+/* Input */
+.sm-input {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.sm-input:focus { border-color: rgba(201,168,76,0.5); }
+.sm-input::placeholder { color: #4a5568; }
+
+/* Gold nudge card */
+.nudge-card {
+  background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(154,122,50,0.05));
+  border: 1px solid rgba(201,168,76,0.3);
+  border-radius: 14px;
+}
+
+/* Spend/Save/Invest pills */
+.pill-save   { background: rgba(0,200,150,0.1);  color: #00c896; border: 1px solid rgba(0,200,150,0.2); }
+.pill-invest { background: rgba(201,168,76,0.1); color: #e6c97a; border: 1px solid rgba(201,168,76,0.2); }
+.pill-spend  { background: rgba(255,77,109,0.1); color: #ff4d6d; border: 1px solid rgba(255,77,109,0.2); }
+
+/* Stat highlight */
+.stat-up   { color: #00c896; }
+.stat-down { color: #ff4d6d; }
